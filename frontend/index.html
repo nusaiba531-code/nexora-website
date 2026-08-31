@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora — Digital Experiences Built to Move Brands Forward</title>
+  <meta name="description" content="Nexora is a creative technology and digital product studio engineering websites, mobile applications, interactive games, and cinematic video productions." />
+
+  <!-- Fonts: Syne (Display) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-body: #fbfbf9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f3ee;
+      --bg-muted: #e9e8e1;
+      --bg-dark: #121316;
+      --bg-dark-card: #1a1c22;
+
+      --text-main: #14161a;
+      --text-muted: #575c66;
+      --text-dim: #8b929f;
+      --text-inverse: #f7f7f5;
+      --text-inverse-muted: #9fa6b2;
+
+      --accent-primary: #4f46e5;
+      --accent-primary-hover: #4338ca;
+      --accent-subtle: #edeefc;
+      --accent-lavender: #818cf8;
+      --accent-glow: rgba(79, 70, 229, 0.15);
+
+      --border-light: rgba(20, 22, 26, 0.08);
+      --border-medium: rgba(20, 22, 26, 0.14);
+      --border-dark: rgba(255, 255, 255, 0.1);
+
+      --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 12px 32px rgba(20, 22, 26, 0.06);
+      --shadow-lg: 0 24px 60px rgba(20, 22, 26, 0.1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition-fast);
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--accent-primary);
+      width: 0%;
+      z-index: 1001;
+      transition: width 0.1s linear;
+    }
+
+    .container {
+      width: min(1240px, 90%);
+      margin-inline: auto;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: var(--font-display);
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .pill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-medium);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      border: 1px solid transparent;
+      outline: none;
+    }
+
+    .btn:focus-visible {
+      box-shadow: 0 0 0 3px var(--accent-subtle), 0 0 0 5px var(--accent-primary);
+    }
+
+    .btn-dark {
+      background: var(--text-main);
+      color: var(--bg-body);
+    }
+
+    .btn-dark:hover {
+      background: #252830;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border-medium);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background: var(--accent-primary);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(251, 251, 249, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-light);
+      transition: var(--transition-fast);
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .brand-logo-mark {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 2.25rem;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-main);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent-primary);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link.active::after, .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 150px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-tagline {
+      font-size: clamp(2.75rem, 5.2vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tagline span.serif-accent {
+      color: var(--accent-primary);
+      font-style: italic;
+      font-family: serif;
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+    }
+
+    .credibility-line {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-top: 1px solid var(--border-light);
+      padding-top: 1.75rem;
+    }
+
+    .credibility-line span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-canvas {
+      position: relative;
+      height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .abstract-shape-base {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(129, 140, 248, 0.18));
+      filter: blur(40px);
+      animation: morphBlob 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes morphBlob {
+      0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: rotate(0deg) scale(1); }
+      50% { border-radius: 60% 40% 30% 70% / 50% 60% 40% 60%; transform: rotate(90deg) scale(1.05); }
+      100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: rotate(180deg) scale(1); }
+    }
+
+    .studio-card-preview {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #10b981;
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .hero-interactive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .micro-metric {
+      background: var(--bg-subtle);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .micro-metric h5 {
+      font-size: 1.25rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .micro-metric p {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .floating-pill {
+      position: absolute;
+      z-index: 3;
+      background: var(--text-main);
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .floating-pill-1 {
+      top: 15%;
+      right: -10px;
+      animation: floatSlow 6s ease-in-out infinite alternate;
+    }
+
+    .floating-pill-2 {
+      bottom: 10%;
+      left: -15px;
+      animation: floatSlow 7s ease-in-out infinite alternate-reverse;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-medium);
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-12px); }
+    }
+
+    /* Trust Stats */
+    .trust-section {
+      padding: 60px 0;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg-surface);
+    }
+
+    .stats-layout {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: left;
+    }
+
+    .stat-block {
+      padding: 1.5rem 2.5rem;
+    }
+
+    .stat-block:first-child {
+      padding-left: 0;
+    }
+
+    .stat-block:not(:last-child) {
+      border-right: 1px solid var(--border-light);
+    }
+
+    .stat-number {
+      font-size: clamp(2.5rem, 4vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Services */
+    .services-section {
+      padding: 110px 0;
+    }
+
+    .section-headline {
+      margin-bottom: 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .section-headline h2 {
+      font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+      max-width: 620px;
+    }
+
+    .section-headline p {
+      color: var(--text-muted);
+      max-width: 440px;
+      font-size: 1.05rem;
+    }
+
+    .services-grid-balanced {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .service-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-smooth);
+    }
+
+    .service-panel:hover {
+      border-color: var(--border-medium);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-panel.featured-theme {
+      background: var(--bg-dark);
+      color: var(--text-inverse);
+      border-color: var(--border-dark);
+    }
+
+    .service-panel.featured-theme h3 {
+      color: var(--text-inverse);
+    }
+
+    .service-panel.featured-theme p {
+      color: var(--text-inverse-muted);
+    }
+
+    .service-header-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-panel.featured-theme .service-header-icon {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent-lavender);
+    }
+
+    .service-panel h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .service-panel p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+    .capability-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .capability-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .capability-list li i {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .service-panel.featured-theme .capability-list li i {
+      color: var(--accent-lavender);
+    }
+
+    .service-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-light);
+      margin-top: auto;
+    }
+
+    .service-panel.featured-theme .service-action-link {
+      color: var(--text-inverse);
+      border-top-color: var(--border-dark);
+    }
+
+    .service-action-link:hover {
+      gap: 0.8rem;
+      color: var(--accent-primary);
+    }
+
+    /* Selected Work */
+    .portfolio-section {
+      padding: 120px 0;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-body);
+      border: 1px solid var(--border-light);
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-medium);
+    }
+
+    .project-image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background: #0d1117;
+      overflow: hidden;
+    }
+
+    .project-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-card:hover .project-image-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .project-tag {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+      background: rgba(20, 22, 26, 0.85);
+      color: #fff;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      z-index: 2;
+    }
+
+    .project-info {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .project-info h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-info p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .project-card:hover .project-link-btn {
+      color: var(--accent-primary);
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 120px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .about-narrative h2 {
+      font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+      margin-bottom: 1.75rem;
+    }
+
+    .about-narrative p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-disciplines {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .discipline-chip {
+      padding: 0.5rem 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .about-visual-box {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-muted);
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-visual-box img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+    }
+
+    .about-quote-overlay {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .about-quote-overlay p {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    /* Process */
+    .process-section {
+      padding: 120px 0;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .timeline-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+      position: relative;
+      margin-top: 3.5rem;
+    }
+
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      height: 1px;
+      background: var(--border-medium);
+      z-index: 1;
+    }
+
+    .timeline-step {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .step-marker {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 2px solid var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: var(--transition-smooth);
+    }
+
+    .timeline-step:hover .step-marker {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #fff;
+    }
+
+    .step-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .step-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Why Nexora */
+    .why-section {
+      padding: 120px 0;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .why-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 2.25rem 1.75rem;
+      border-radius: var(--radius-lg);
+      transition: var(--transition-smooth);
+    }
+
+    .why-card:hover {
+      border-color: var(--border-medium);
+      transform: translateY(-4px);
+    }
+
+    .why-num {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .why-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .why-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 120px 0;
+      background: var(--bg-dark);
+      color: var(--text-inverse);
+      position: relative;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4.5rem;
+    }
+
+    .contact-left h2 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      color: var(--text-inverse);
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-left p {
+      color: var(--text-inverse-muted);
+      font-size: 1.05rem;
+      margin-bottom: 3rem;
+      line-height: 1.6;
+    }
+
+    .contact-channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      color: var(--text-inverse);
+    }
+
+    .channel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-lavender);
+    }
+
+    .channel-info span {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-inverse-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .channel-info strong {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .contact-card-box {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      position: relative;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-field.no-margin {
+      margin-bottom: 0;
+    }
+
+    .form-field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-inverse-muted);
+    }
+
+    .form-input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+      color: #fff;
+      font-size: 0.95rem;
+      transition: var(--transition-fast);
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent-lavender);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    select.form-input option {
+      background: #1a1c22;
+      color: #fff;
+    }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-status-state {
+      display: none;
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      margin-top: 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .form-status-state.success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #34d399;
+    }
+
+    .form-status-state.error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid #ef4444;
+      color: #f87171;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0d0e11;
+      color: var(--text-inverse-muted);
+      padding: 80px 0 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand .brand-logo {
+      color: #fff;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      max-width: 320px;
+    }
+
+    .footer-col h5 {
+      font-family: var(--font-body);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-nav a {
+      color: var(--text-inverse-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-nav a:hover {
+      color: #fff;
+      padding-left: 3px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.88rem;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-inverse-muted);
+      transition: var(--transition-fast);
+    }
+
+    .social-btn:hover {
+      background: #fff;
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--text-main);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+      z-index: 900;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--accent-primary);
+      transform: translateY(-3px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+
+      .services-grid-balanced {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .timeline-container::before {
+        display: none;
+      }
+
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-surface);
+        flex-direction: column;
+        padding: 3rem 2rem;
+        gap: 1.75rem;
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-120%);
+        transition: transform 0.35s ease;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .stats-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-block {
+        padding: 1.5rem 0;
+        border-right: none !important;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card-box {
+        padding: 2rem 1.5rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="scroll-progress-bar" id="progressBar"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="Nexora Home">
+        NEXORA<span class="brand-logo-mark"></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#work" class="nav-link">Work</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#process" class="nav-link">Process</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li>
+          <a href="#contact" class="btn btn-dark" style="padding: 0.6rem 1.3rem; font-size: 0.85rem;">Let's Talk</a>
+        </li>
+      </ul>
+
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Open Navigation Menu">
+        <i data-lucide="menu" id="menuIcon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      
+      <div class="hero-text-side">
+        <div class="pill-label reveal">
+          <span class="pill-dot"></span> Creative Technology Studio
+        </div>
+
+        <h1 class="hero-tagline reveal">
+          Digital Experiences, <br>
+          <span class="serif-accent">Built to Move</span> Brands Forward.
+        </h1>
+
+        <p class="hero-lead reveal">
+          Nexora partners with forward-thinking enterprises and creators to build high-performance websites, custom mobile platforms, interactive games, and narrative video experiences.
+        </p>
+
+        <div class="hero-cta-group reveal">
+          <a href="#contact" class="btn btn-dark">
+            Start a Project <i data-lucide="arrow-up-right" style="width: 17px; height: 17px;"></i>
+          </a>
+          <a href="#work" class="btn btn-outline">
+            Explore Our Work
+          </a>
+        </div>
+
+        <div class="credibility-line reveal">
+          <span><i data-lucide="layout" style="width: 15px; height: 15px; color: var(--accent-primary);"></i> Design</span>
+          <span>•</span>
+          <span><i data-lucide="code-2" style="width: 15px; height: 15px; color: var(--accent-primary);"></i> Technology</span>
+          <span>•</span>
+          <span><i data-lucide="sparkles" style="width: 15px; height: 15px; color: var(--accent-primary);"></i> Creativity</span>
+        </div>
+      </div>
+
+      <div class="hero-canvas reveal">
+        <div class="abstract-shape-base"></div>
+
+        <div class="studio-card-preview">
+          <div class="card-top-bar">
+            <div class="status-indicator">
+              <span class="status-pulse"></span> Available for New Projects
+            </div>
+            <i data-lucide="layers" style="width: 18px; height: 18px; color: var(--text-dim);"></i>
+          </div>
+
+          <div class="hero-interactive-grid">
+            <div class="micro-metric">
+              <h5>04</h5>
+              <p>Specialized Disciplines</p>
+            </div>
+            <div class="micro-metric">
+              <h5>50+</h5>
+              <p>Digital Launches</p>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+            <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem;">
+              <span>Full-Stack Architecture</span>
+              <span style="color: var(--accent-primary);">Production Ready</span>
+            </div>
+            <div style="height: 6px; background: var(--border-medium); border-radius: 99px; overflow: hidden;">
+              <div style="width: 88%; height: 100%; background: var(--accent-primary); border-radius: 99px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-pill floating-pill-1">
+          <i data-lucide="cpu" style="width: 15px; height: 15px; color: var(--accent-lavender);"></i> Engineering Rigor
+        </div>
+
+        <div class="floating-pill floating-pill-2">
+          <i data-lucide="palette" style="width: 15px; height: 15px; color: var(--accent-primary);"></i> Editorial Design
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Trust Stats -->
+  <section class="trust-section">
+    <div class="container">
+      <div class="stats-layout">
+        <div class="stat-block reveal">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Projects engineered and deployed with meticulous attention to detail.</div>
+        </div>
+        <div class="stat-block reveal">
+          <div class="stat-number">04</div>
+          <div class="stat-label">Dedicated disciplines covering web, mobile, games, and post-production.</div>
+        </div>
+        <div class="stat-block reveal">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Commitment to performance, maintainable codebases, and client success.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section" id="services">
+    <div class="container">
+      
+      <div class="section-headline reveal">
+        <div>
+          <div class="pill-label"><span class="pill-dot"></span> Capabilities</div>
+          <h2>Specialized teams for high-impact deliverables.</h2>
+        </div>
+        <p>
+          We deliberately avoid generalized outputs. Every practice at Nexora is operated by specialists who understand modern architecture and engagement.
+        </p>
+      </div>
+
+      <div class="services-grid-balanced">
+
+        <!-- 1. Website Development -->
+        <div class="service-panel featured-theme reveal">
+          <div>
+            <div class="service-header-icon">
+              <i data-lucide="globe" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h3>Website Development</h3>
+            <p>
+              Ultra-fast, accessible web applications and digital flagships engineered with modern frameworks, headless CMS integrations, and resilient cloud architectures.
+            </p>
+            <ul class="capability-list">
+              <li><i data-lucide="check"></i> Custom Web Application & API Architecture</li>
+              <li><i data-lucide="check"></i> Headless Commerce & Content Infrastructures</li>
+              <li><i data-lucide="check"></i> Technical SEO, Accessibility & Core Web Vitals</li>
+              <li><i data-lucide="check"></i> Responsive Front-End (React, Next.js, Node)</li>
+            </ul>
+          </div>
+          <a href="#contact" class="service-action-link">
+            Inquire About Web Development <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+          </a>
+        </div>
+
+        <!-- 2. App Development -->
+        <div class="service-panel reveal">
+          <div>
+            <div class="service-header-icon">
+              <i data-lucide="smartphone" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h3>App Development</h3>
+            <p>
+              Native and cross-platform mobile solutions engineered for fluid touch gestures, real-time data sync, and effortless onboarding across all devices.
+            </p>
+            <ul class="capability-list">
+              <li><i data-lucide="check"></i> iOS & Android (Flutter / React Native)</li>
+              <li><i data-lucide="check"></i> Comprehensive Design Systems & Prototyping</li>
+              <li><i data-lucide="check"></i> App Store Deployment & Lifecycle Support</li>
+              <li><i data-lucide="check"></i> Offline Sync & Secure Cloud Backend</li>
+            </ul>
+          </div>
+          <a href="#contact" class="service-action-link">
+            Explore Mobile Solutions <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+          </a>
+        </div>
+
+        <!-- 3. Game Development -->
+        <div class="service-panel reveal">
+          <div>
+            <div class="service-header-icon">
+              <i data-lucide="gamepad-2" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h3>Game Development</h3>
+            <p>
+              Immersive 2D and 3D interactive experiences, playable prototypes, and cross-platform games powered by industry standard game engines.
+            </p>
+            <ul class="capability-list">
+              <li><i data-lucide="check"></i> Unity & Unreal Engine Mechanics Prototyping</li>
+              <li><i data-lucide="check"></i> Asset Optimization & Physics Simulation</li>
+              <li><i data-lucide="check"></i> Multiplayer Networking & Cloud Logic</li>
+              <li><i data-lucide="check"></i> Cross-Platform Optimization & Publishing</li>
+            </ul>
+          </div>
+          <a href="#contact" class="service-action-link">
+            Discuss Game Projects <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+          </a>
+        </div>
+
+        <!-- 4. Video Editing & Motion Design -->
+        <div class="service-panel reveal">
+          <div>
+            <div class="service-header-icon">
+              <i data-lucide="film" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h3>Video Editing & Motion</h3>
+            <p>
+              Cinematic brand storytelling, product reveal videos, and dynamic social cuts crafted to capture immediate retention across modern platforms.
+            </p>
+            <ul class="capability-list">
+              <li><i data-lucide="check"></i> Commercials, Product Demos & Launch Trailers</li>
+              <li><i data-lucide="check"></i> 2D/3D Kinetic Motion Graphics & Identity Intros</li>
+              <li><i data-lucide="check"></i> Sound Design, Mixing & Custom Audio Foley</li>
+              <li><i data-lucide="check"></i> Precision Color Grading & High-Retention Pacing</li>
+            </ul>
+          </div>
+          <a href="#contact" class="service-action-link">
+            Inquire for Video Production <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Selected Work Section -->
+  <section class="portfolio-section" id="work">
+    <div class="container">
+      
+      <div class="section-headline reveal">
+        <div>
+          <div class="pill-label"><span class="pill-dot"></span> Selected Work</div>
+          <h2>Crafted with precision & purpose.</h2>
+        </div>
+        <p>
+          A preview of our multidisciplinary approach across software engineering, mobile interfaces, interactive 3D, and visual motion.
+        </p>
+      </div>
+
+      <div class="portfolio-grid">
+        
+        <!-- Project 1 -->
+        <article class="project-card reveal">
+          <div class="project-image-wrapper">
+            <span class="project-tag">Website Architecture</span>
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Minimalist SaaS Platform Interface" loading="lazy">
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Aether Cloud Interface</h3>
+              <p>A high-throughput dashboard and marketing site engineered for instantaneous response times and clear data visualization.</p>
+            </div>
+            <a href="#contact" class="project-link-btn">
+              Explore Concept Details <i data-lucide="arrow-up-right" style="width: 16px; height: 16px;"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal">
+          <div class="project-image-wrapper">
+            <span class="project-tag">Mobile Application</span>
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=80" alt="Mobile Banking App Preview" loading="lazy">
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Luminary FinTech App</h3>
+              <p>An intuitive mobile experience focusing on clean gesture transitions, biometric security, and micro-interactions.</p>
+            </div>
+            <a href="#contact" class="project-link-btn">
+              Explore Concept Details <i data-lucide="arrow-up-right" style="width: 16px; height: 16px;"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card reveal">
+          <div class="project-image-wrapper">
+            <span class="project-tag">Game Production</span>
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80" alt="Atmospheric 3D Game Environment" loading="lazy">
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Chronos: Spatial Odyssey</h3>
+              <p>A stylized isometric exploration game focusing on custom dynamic lighting and real-time physics mechanics.</p>
+            </div>
+            <a href="#contact" class="project-link-btn">
+              Explore Concept Details <i data-lucide="arrow-up-right" style="width: 16px; height: 16px;"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card reveal">
+          <div class="project-image-wrapper">
+            <span class="project-tag">Visual Campaign</span>
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80" alt="Cinematic Video Editing Studio Timeline" loading="lazy">
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Vanguard Brand Film & Motion</h3>
+              <p>A high-tempo commercial film featuring 3D product renders, kinetic typography, and bespoke color grading.</p>
+            </div>
+            <a href="#contact" class="project-link-btn">
+              Explore Concept Details <i data-lucide="arrow-up-right" style="width: 16px; height: 16px;"></i>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="container about-grid">
+      
+      <div class="about-narrative reveal">
+        <div class="pill-label"><span class="pill-dot"></span> About Nexora</div>
+        <h2>Where technology meets imagination.</h2>
+        <p>
+          Nexora was formed to close the divide between strict engineering standards and evocative creative design. We don’t treat software like a commodity; we shape it as the primary touchpoint between a brand and its audience.
+        </p>
+        <p>
+          Our unified studio model brings web engineers, app developers, 3D artists, and video editors under one seamless workflow. This ensures every product we launch delivers both technical excellence and visual distinction.
+        </p>
+
+        <div class="about-disciplines">
+          <span class="discipline-chip">Architecture & Code</span>
+          <span class="discipline-chip">Product Strategy</span>
+          <span class="discipline-chip">Motion & Narrative</span>
+          <span class="discipline-chip">Spatial & Game UI</span>
+        </div>
+      </div>
+
+      <div class="about-visual-box reveal">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Nexora Creative Technology Studio" loading="lazy">
+        <div class="about-quote-overlay">
+          <p>“We build digital artifacts that leave lasting impressions.”</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="process-section" id="process">
+    <div class="container">
+      
+      <div class="section-headline reveal">
+        <div>
+          <div class="pill-label"><span class="pill-dot"></span> The Workflow</div>
+          <h2>Predictable execution from day zero.</h2>
+        </div>
+        <p>
+          Every engagement follows an organized, milestone-driven framework designed to maintain momentum and eliminate guesswork.
+        </p>
+      </div>
+
+      <div class="timeline-container">
+        
+        <div class="timeline-step reveal">
+          <div class="step-marker">01</div>
+          <div class="step-title">Discover</div>
+          <div class="step-desc">Unpacking functional scopes, technical constraints, user needs, and primary project objectives.</div>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="step-marker">02</div>
+          <div class="step-title">Strategy</div>
+          <div class="step-desc">Establishing technology stacks, software architecture maps, and design system direction.</div>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="step-marker">03</div>
+          <div class="step-title">Design</div>
+          <div class="step-desc">Iterating on high-fidelity wireframes, interactive flows, typography, and motion prototypes.</div>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="step-marker">04</div>
+          <div class="step-title">Build</div>
+          <div class="step-desc">Writing performant, maintainable code with strict version control, API tests, and QA checks.</div>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="step-marker">05</div>
+          <div class="step-title">Launch</div>
+          <div class="step-desc">Orchestrating production deployment, search indexing, performance audits, and handover.</div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Why Nexora Section -->
+  <section class="why-section">
+    <div class="container">
+      
+      <div class="section-headline reveal">
+        <div>
+          <div class="pill-label"><span class="pill-dot"></span> The Difference</div>
+          <h2>Why partner with Nexora?</h2>
+        </div>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <span class="why-num">01</span>
+          <h4>Design-Led Engineering</h4>
+          <p>We do not compromise between aesthetics and speed. Interfaces are built to look bespoke and run at 60fps.</p>
+        </div>
+
+        <div class="why-card reveal">
+          <span class="why-num">02</span>
+          <h4>Modern Technology</h4>
+          <p>We use clean, industry-standard modern stacks designed for longevity, security, and effortless scaling.</p>
+        </div>
+
+        <div class="why-card reveal">
+          <span class="why-num">03</span>
+          <h4>One Unified Team</h4>
+          <p>No fragmented contractors. Our in-house cross-disciplinary talent collaborates seamlessly across all media.</p>
+        </div>
+
+        <div class="why-card reveal">
+          <span class="why-num">04</span>
+          <h4>Real-World Value</h4>
+          <p>Every decision is grounded in conversion clarity, accessibility standards, and tangible business ROI.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section (REST API Powered) -->
+  <section class="contact-section" id="contact">
+    <div class="container contact-grid">
+      
+      <div class="contact-left reveal">
+        <div class="pill-label" style="background: rgba(255, 255, 255, 0.08); border-color: var(--border-dark); color: var(--text-inverse-muted);">
+          <span class="pill-dot" style="background: var(--accent-lavender);"></span> Start a Conversation
+        </div>
+        <h2>Have an idea? <br>Let's build it.</h2>
+        <p>
+          Whether you need a full-scale web ecosystem, a native application, an interactive game prototype, or a cinematic edit, our team is ready to collaborate.
+        </p>
+
+        <div class="contact-channel-list">
+          <a href="mailto:n56549692@gmail.com" class="channel-item">
+            <div class="channel-icon"><i data-lucide="mail"></i></div>
+            <div class="channel-info">
+              <span>Direct Email</span>
+              <strong>n56549692@gmail.com</strong>
+            </div>
+          </a>
+
+          <a href="tel:+8801305686519" class="channel-item">
+            <div class="channel-icon"><i data-lucide="phone"></i></div>
+            <div class="channel-info">
+              <span>Phone Call</span>
+              <strong>+880 1305-686519</strong>
+            </div>
+          </a>
+
+          <a href="https://wa.me/8801305686519" target="_blank" rel="noopener noreferrer" class="channel-item">
+            <div class="channel-icon"><i data-lucide="message-square"></i></div>
+            <div class="channel-info">
+              <span>WhatsApp Direct</span>
+              <strong>+880 1305-686519 (Chat Now)</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Native API Contact Form -->
+      <div class="contact-card-box reveal">
+        <form id="nexoraContactForm" novalidate>
+          
+          <div class="form-row">
+            <div class="form-field no-margin">
+              <label for="formName">Your Name</label>
+              <input type="text" id="formName" name="name" class="form-input" placeholder="Alex Morgan" required>
+            </div>
+            <div class="form-field no-margin">
+              <label for="formEmail">Work Email</label>
+              <input type="email" id="formEmail" name="email" class="form-input" placeholder="alex@company.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field no-margin">
+              <label for="formPhone">Phone (Optional)</label>
+              <input type="tel" id="formPhone" name="phone" class="form-input" placeholder="+880 1XXX-XXXXXX">
+            </div>
+            <div class="form-field no-margin">
+              <label for="formService">Discipline</label>
+              <select id="formService" name="service" class="form-input" required>
+                <option value="" disabled selected>Select service</option>
+                <option value="Website Development">Website Development</option>
+                <option value="App Development">App Development</option>
+                <option value="Game Development">Game Development</option>
+                <option value="Video Editing & Motion">Video Editing & Motion</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="formBudget">Estimated Budget Range</label>
+            <select id="formBudget" name="budget" class="form-input">
+              <option value="Not Specified">Select budget range</option>
+              <option value="Under $2,000">Under $2,000</option>
+              <option value="$2,000 - $5,000">$2,000 — $5,000</option>
+              <option value="$5,000 - $10,000">$5,000 — $10,000</option>
+              <option value="$10,000+">$10,000+</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="formMessage">Project Overview</label>
+            <textarea id="formMessage" name="message" class="form-input" placeholder="Tell us about the project goals, timeline, and key requirements..." required></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn btn-accent" style="width: 100%;">
+            <span id="btnText">Submit Project Inquiry</span>
+            <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+          </button>
+
+          <!-- Dynamic Status Messages -->
+          <div id="formStatusSuccess" class="form-status-state success">
+            Thank you! Your inquiry has been submitted and stored in our system. Our team will review your project and get back to you within 24 hours.
+          </div>
+
+          <div id="formStatusError" class="form-status-state error">
+            <span id="errorMessageText">Something went wrong while submitting the form. Please check your inputs and try again.</span>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo" style="color: #fff;">
+            NEXORA<span class="brand-logo-mark"></span>
+          </a>
+          <p>
+            A specialized digital studio crafting websites, mobile platforms, interactive software, and cinematic video productions.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul class="footer-nav">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Selected Work</a></li>
+            <li><a href="#about">About Studio</a></li>
+            <li><a href="#process">Process</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul class="footer-nav">
+            <li><a href="#services">Web Architecture</a></li>
+            <li><a href="#services">Mobile Applications</a></li>
+            <li><a href="#services">Game Development</a></li>
+            <li><a href="#services">Video & Motion</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Direct Contact</h5>
+          <ul class="footer-nav">
+            <li><a href="mailto:n56549692@gmail.com">n56549692@gmail.com</a></li>
+            <li><a href="tel:+8801305686519">+880 1305-686519</a></li>
+            <li><a href="https://wa.me/8801305686519" target="_blank" rel="noopener noreferrer">WhatsApp Support</a></li>
+            <li><span style="color: var(--text-dim); font-size: 0.88rem;">Worldwide Operations</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Nexora Studio. All rights reserved.</p>
+
+        <div class="social-row">
+          <a href="https://www.facebook.com/profile.php?id=61591672805603&rdid=D1iOSpw0vKvazPxL&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19a1PXVJdC%2F#" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook Page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          </a>
+
+          <a href="https://wa.me/8801305686519" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp Message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.186 8.186 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.5c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.11-.23-.17-.48-.3z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i data-lucide="arrow-up" style="width: 20px; height: 20px;"></i>
+  </button>
+
+  <!-- Client-side Logic & Native API Connection -->
+  <script>
+    lucide.createIcons();
+
+    // Scroll Progress
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      progressBar.style.width = scrolled + '%';
+    });
+
+    // Navbar Background & Back to Top Toggle
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      if (window.scrollY > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      const isOpen = navLinks.classList.contains('open');
+      mobileMenuBtn.innerHTML = isOpen
+        ? '<i data-lucide="x"></i>'
+        : '<i data-lucide="menu"></i>';
+      lucide.createIcons();
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+        lucide.createIcons();
+      });
+    });
+
+    // Active Nav Highlight
+    const sections = document.querySelectorAll('section, header');
+    const navItems = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 150;
+        if (window.pageYOffset >= top) {
+          current = sec.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === `#${current}`) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // Scroll Reveal Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      threshold: 0.1,
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // =========================================================================
+    // NATIVE EXPRESS / MONGODB REST API SUBMISSION (NO THIRD-PARTY FORMS)
+    // =========================================================================
+    const contactForm = document.getElementById('nexoraContactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const successMsg = document.getElementById('formStatusSuccess');
+    const errorMsg = document.getElementById('formStatusError');
+    const errorMessageText = document.getElementById('errorMessageText');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Reset statuses
+      successMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+      
+      const payload = {
+        name: document.getElementById('formName').value.trim(),
+        email: document.getElementById('formEmail').value.trim(),
+        phone: document.getElementById('formPhone').value.trim(),
+        service: document.getElementById('formService').value,
+        budget: document.getElementById('formBudget').value,
+        message: document.getElementById('formMessage').value.trim()
+      };
+
+      // Client-side quick check
+      if (!payload.name || !payload.email || !payload.service || !payload.message) {
+        errorMessageText.textContent = 'Please fill out all required fields (Name, Email, Discipline, and Message).';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      // UI Loading state
+      btnText.textContent = 'Saving inquiry to database...';
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch('/api/inquiries', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          successMsg.style.display = 'block';
+          contactForm.reset();
+        } else {
+          errorMessageText.textContent = data.message || 'Failed to submit inquiry. Please try again.';
+          errorMsg.style.display = 'block';
+        }
+      } catch (err) {
+        console.error('API submission error:', err);
+        errorMessageText.textContent = 'Unable to reach the server. Please check your connection or contact us via WhatsApp.';
+        errorMsg.style.display = 'block';
+      } finally {
+        btnText.textContent = 'Submit Project Inquiry';
+        submitBtn.disabled = false;
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA — Admin Studio Dashboard</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-base: #0c0e12;
+      --bg-surface: #14171f;
+      --bg-card: #1b1f2b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(79, 70, 229, 0.4);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --info: #3b82f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Auth Screen */
+    #authOverlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1.5rem;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .brand-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-header p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 0.35rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .admin-input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      outline: none;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .admin-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-admin {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    .btn-admin:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      display: none;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .dash-nav {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dash-container {
+      width: min(1300px, 94%);
+      margin: 2rem auto;
+      flex-grow: 1;
+    }
+
+    /* Metric Cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .metric-card h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-top: 0.5rem;
+    }
+
+    .metric-card p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Filters Bar */
+    .controls-bar {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      background: var(--bg-surface);
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .controls-bar input, .controls-bar select {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    .controls-bar input { flex: 1; min-width: 200px; }
+
+    /* Table */
+    .table-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-New { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .status-Contacted { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .status-InProgress { background: rgba(129, 140, 248, 0.15); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3); }
+    .status-Completed { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+    .action-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.4rem;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+    .action-btn.delete:hover { color: var(--danger); }
+
+    /* Modal */
+    #detailModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Auth Screen -->
+  <div id="authOverlay">
+    <div class="login-box">
+      <div class="brand-header">
+        <h1>NEXORA<span style="color:var(--accent);">.</span></h1>
+        <p>Studio Inquiries Administration</p>
+      </div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminEmail">Email Address</label>
+          <input type="email" id="adminEmail" class="admin-input" placeholder="admin@nexora.studio" required>
+        </div>
+
+        <div class="form-group">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" class="admin-input" placeholder="••••••••••••" required>
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn-admin">Authenticate Session</button>
+        <p id="loginError" style="color: var(--danger); font-size: 0.85rem; margin-top: 1rem; text-align: center; display: none;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="dashboard" id="dashApp">
+    
+    <nav class="dash-nav">
+      <div style="display:flex; align-items:center; gap:0.5rem; font-family:'Syne', sans-serif; font-weight:800; font-size:1.25rem;">
+        NEXORA <span style="font-size:0.75rem; background:rgba(79,70,229,0.2); color:#a5b4fc; padding:0.2rem 0.6rem; border-radius:99px;">Admin</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <span id="adminDisplayEmail" style="font-size: 0.85rem; color: var(--text-muted);"></span>
+        <button id="logoutBtn" style="background:rgba(255,255,255,0.06); border:1px solid var(--border-subtle); color:#fff; padding:0.4rem 0.9rem; border-radius:6px; cursor:pointer;">Sign Out</button>
+      </div>
+    </nav>
+
+    <main class="dash-container">
+      
+      <!-- Metrics Overview -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <p>TOTAL INQUIRIES</p>
+          <h3 id="statTotal">0</h3>
+        </div>
+        <div class="metric-card">
+          <p>NEW LEADS</p>
+          <h3 id="statNew" style="color:#60a5fa;">0</h3>
+        </div>
+        <div class="metric-card">
+          <p>IN PROGRESS</p>
+          <h3 id="statProgress" style="color:#a5b4fc;">0</h3>
+        </div>
+        <div class="metric-card">
+          <p>COMPLETED</p>
+          <h3 id="statCompleted" style="color:#34d399;">0</h3>
+        </div>
+      </div>
+
+      <!-- Controls & Search -->
+      <div class="controls-bar">
+        <input type="text" id="searchInput" placeholder="Search by name, email, phone, or message...">
+        
+        <select id="serviceFilter">
+          <option value="All">All Disciplines</option>
+          <option value="Website Development">Website Development</option>
+          <option value="App Development">App Development</option>
+          <option value="Game Development">Game Development</option>
+          <option value="Video Editing & Motion">Video Editing & Motion</option>
+        </select>
+
+        <select id="statusFilter">
+          <option value="All">All Statuses</option>
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+
+      <!-- Inquiries Table -->
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Client</th>
+              <th>Discipline</th>
+              <th>Budget</th>
+              <th>Status</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inquiriesTableBody">
+            <tr><td colspan="6" style="text-align:center; padding: 2rem;">Loading inquiries...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h3 id="modalClientName" style="font-size:1.4rem;">Inquiry Details</h3>
+        <button id="closeModalBtn" style="background:none; border:none; color:#fff; cursor:pointer;"><i data-lucide="x"></i></button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:1rem; font-size:0.95rem;">
+        <div><strong style="color:var(--text-muted); font-size:0.8rem; text-transform:uppercase;">Email:</strong> <span id="modalEmail"></span></div>
+        <div><strong style="color:var(--text-muted); font-size:0.8rem; text-transform:uppercase;">Phone:</strong> <span id="modalPhone"></span></div>
+        <div><strong style="color:var(--text-muted); font-size:0.8rem; text-transform:uppercase;">Service:</strong> <span id="modalService"></span></div>
+        <div><strong style="color:var(--text-muted); font-size:0.8rem; text-transform:uppercase;">Budget:</strong> <span id="modalBudget"></span></div>
+        <div><strong style="color:var(--text-muted); font-size:0.8rem; text-transform:uppercase;">Date:</strong> <span id="modalDate"></span></div>
+        <div>
+          <strong style="color:var(--text-muted); font-size:0.8rem; text-transform:uppercase;">Project Message:</strong>
+          <div id="modalMessage" style="background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); padding:1rem; border-radius:8px; margin-top:0.4rem; white-space:pre-wrap; max-height:200px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    let authToken = localStorage.getItem('nexora_admin_token');
+    let cachedInquiries = [];
+
+    const authOverlay = document.getElementById('authOverlay');
+    const dashApp = document.getElementById('dashApp');
+    const loginForm = document.getElementById('adminLoginForm');
+    const loginError = document.getElementById('loginError');
+    const adminDisplayEmail = document.getElementById('adminDisplayEmail');
+    const inquiriesTableBody = document.getElementById('inquiriesTableBody');
+
+    // Check existing session
+    if (authToken) {
+      verifySession();
+    }
+
+    async function verifySession() {
+      try {
+        const res = await fetch('/api/auth/verify', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          authOverlay.style.display = 'none';
+          dashApp.style.display = 'flex';
+          adminDisplayEmail.textContent = data.admin.email;
+          fetchInquiries();
+        } else {
+          logout();
+        }
+      } catch (err) {
+        logout();
+      }
+    }
+
+    // Login Form Submit
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.style.display = 'none';
+
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPass').value;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          authToken = data.token;
+          localStorage.setItem('nexora_admin_token', authToken);
+          authOverlay.style.display = 'none';
+          dashApp.style.display = 'flex';
+          adminDisplayEmail.textContent = data.admin.email;
+          fetchInquiries();
+        } else {
+          loginError.textContent = data.message || 'Authentication failed';
+          loginError.style.display = 'block';
+        }
+      } catch (err) {
+        loginError.textContent = 'Server connection error';
+        loginError.style.display = 'block';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', logout);
+    function logout() {
+      localStorage.removeItem('nexora_admin_token');
+      authToken = null;
+      dashApp.style.display = 'none';
+      authOverlay.style.display = 'flex';
+    }
+
+    // Fetch Inquiries from MongoDB API
+    async function fetchInquiries() {
+      const search = document.getElementById('searchInput').value;
+      const service = document.getElementById('serviceFilter').value;
+      const status = document.getElementById('statusFilter').value;
+
+      const params = new URLSearchParams({ search, service, status });
+
+      try {
+        const res = await fetch(`/api/inquiries?${params}`, {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const json = await res.json();
+
+        if (res.ok && json.success) {
+          cachedInquiries = json.data;
+          renderTable(json.data);
+          updateMetrics(json.stats);
+        }
+      } catch (err) {
+        console.error('Fetch error:', err);
+      }
+    }
+
+    function updateMetrics(stats) {
+      document.getElementById('statTotal').textContent = stats.total;
+      document.getElementById('statNew').textContent = stats.newCount;
+      document.getElementById('statProgress').textContent = stats.inProgressCount;
+      document.getElementById('statCompleted').textContent = stats.completedCount;
+    }
+
+    function renderTable(inquiries) {
+      if (inquiries.length === 0) {
+        inquiriesTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 2rem; color: var(--text-muted);">No inquiries found.</td></tr>`;
+        return;
+      }
+
+      inquiriesTableBody.innerHTML = inquiries.map(inq => {
+        const dateStr = new Date(inq.createdAt).toLocaleDateString('en-US', {
+          month: 'short', day: 'numeric', year: 'numeric'
+        });
+        const statusClass = inq.status.replace(/\s+/g, '');
+
+        return `
+          <tr>
+            <td style="color: var(--text-muted);">${dateStr}</td>
+            <td>
+              <strong>${escapeHtml(inq.name)}</strong><br>
+              <span style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(inq.email)}</span>
+            </td>
+            <td>${inq.service}</td>
+            <td>${inq.budget}</td>
+            <td>
+              <select onchange="updateStatus('${inq._id}', this.value)" style="background:rgba(255,255,255,0.05); border:1px solid var(--border-subtle); color:#fff; border-radius:4px; padding:0.25rem 0.5rem; font-size:0.8rem;">
+                <option value="New" ${inq.status === 'New' ? 'selected' : ''}>New</option>
+                <option value="Contacted" ${inq.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                <option value="In Progress" ${inq.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                <option value="Completed" ${inq.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              </select>
+            </td>
+            <td style="text-align: right;">
+              <button class="action-btn" onclick="openDetails('${inq._id}')" title="View Full Details"><i data-lucide="eye" style="width:16px;height:16px;"></i></button>
+              <button class="action-btn delete" onclick="deleteInquiry('${inq._id}')" title="Delete"><i data-lucide="trash-2" style="width:16px;height:16px;"></i></button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // Status Update API
+    async function updateStatus(id, newStatus) {
+      try {
+        const res = await fetch(`/api/inquiries/${id}/status`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          },
+          body: JSON.stringify({ status: newStatus })
+        });
+        if (res.ok) fetchInquiries();
+      } catch (err) {
+        console.error('Update status err:', err);
+      }
+    }
+
+    // Delete API
+    async function deleteInquiry(id) {
+      if (!confirm('Are you sure you want to permanently delete this inquiry?')) return;
+      try {
+        const res = await fetch(`/api/inquiries/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        if (res.ok) fetchInquiries();
+      } catch (err) {
+        console.error('Delete error:', err);
+      }
+    }
+
+    // Modal Details
+    function openDetails(id) {
+      const inq = cachedInquiries.find(i => i._id === id);
+      if (!inq) return;
+
+      document.getElementById('modalClientName').textContent = inq.name;
+      document.getElementById('modalEmail').textContent = inq.email;
+      document.getElementById('modalPhone').textContent = inq.phone || 'None provided';
+      document.getElementById('modalService').textContent = inq.service;
+      document.getElementById('modalBudget').textContent = inq.budget;
+      document.getElementById('modalDate').textContent = new Date(inq.createdAt).toLocaleString();
+      document.getElementById('modalMessage').textContent = inq.message;
+
+      document.getElementById('detailModal').style.display = 'flex';
+      lucide.createIcons();
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('detailModal').style.display = 'none';
+    });
+
+    // Filter Listeners with debounce
+    let debounceTimer;
+    document.getElementById('searchInput').addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(fetchInquiries, 300);
+    });
+    document.getElementById('serviceFilter').addEventListener('change', fetchInquiries);
+    document.getElementById('statusFilter').addEventListener('change', fetchInquiries);
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+
+</html>
